@@ -62,16 +62,16 @@ class Asset(models.Model):
 
 class MaintenanceTicket(models.Model):
     class Priority(models.TextChoices):
-        LOW = "low", "Low"
-        MEDIUM = "medium", "Medium"
-        HIGH = "high", "High"
-        CRITICAL = "critical", "Critical"
+        LOW = "low"
+        MEDIUM = "medium"
+        HIGH = "high"
+        CRITICAL = "critical"
 
     class Status(models.TextChoices):
-        OPEN = "open", "Open"
-        IN_PROGRESS = "in_progress", "In Progress"
-        RESOLVED = "resolved", "Resolved"
-        CLOSED = "closed", "Closed"
+        OPEN = "open"
+        IN_PROGRESS = "in_progress"
+        RESOLVED = "resolved"
+        CLOSED = "closed"
 
     asset = models.ForeignKey(Asset, on_delete=models.CASCADE, related_name="tickets")
     title = models.CharField(max_length=200)
